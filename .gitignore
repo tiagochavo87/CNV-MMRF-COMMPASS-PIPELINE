@@ -1,28 +1,9 @@
-# Python
-__pycache__/
-*.py[cod]
-*.so
-.venv/
-venv/
-.env
-
-# Jupyter
-.ipynb_checkpoints/
-
-# Data (CRÍTICO: Não subir dados genômicos brutos)
-data/
-inputs/
-*.tsv
-*.csv
-
-# Outputs/artifacts
 outputs/
-*.log
-
-# OS
+__pycache__/
+*.pyc
+.venv*/
+.ipynb_checkpoints/
+*.parquet
+*.RData
+.Rhistory
 .DS_Store
-Thumbs.db
-
-# IDEs
-.vscode/
-.idea/

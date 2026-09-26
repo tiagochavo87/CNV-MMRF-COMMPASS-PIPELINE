@@ -1,0 +1,7 @@
+filter	breakpoints_removed_pct	corr_with_original	HR	CI95_low	CI95_high	p	LRT_p_over_ISS_HRD_age_sex
+none	0.0	1.0	1.144	1.018	1.285	0.0234	0.0477
+A_no_8p23.1_segdup	0.9	1.0	1.143	1.017	1.284	0.0245	0.0493
+B_no_shared_50plus	34.1	0.974	1.145	1.009	1.299	0.0365	0.0612
+C_no_homdel_lt10kb	18.9	0.977	1.142	1.018	1.281	0.0238	0.042
+D_no_XY	2.8	0.999	1.145	1.019	1.287	0.0225	0.0454
+E_B+C+D	46.7	0.945	1.148	1.012	1.303	0.0324	0.0503

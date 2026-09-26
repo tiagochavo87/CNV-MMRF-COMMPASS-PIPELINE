@@ -1,0 +1,4 @@
+Scenario_A	Scenario_B	Cohen_kappa	Agreement_pct	N_segments
+Chaves_2026	Skerget_2024	0.6252	71.57	1159894
+Chaves_2026	Talevich_2016	0.6539	73.26	1159894
+Skerget_2024	Talevich_2016	0.7069	78.64	1159894
