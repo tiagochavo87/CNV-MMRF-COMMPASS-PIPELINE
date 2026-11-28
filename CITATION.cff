@@ -8,4 +8,12 @@ authors:
 version: "18.0.0"
 date-released: "2026-11-28"
 license: "MIT"
+doi: "10.5281/zenodo.24633885"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24633885"
+    description: "Archived version 18.0.0"
+  - type: doi
+    value: "10.5281/zenodo.24633884"
+    description: "All versions (resolves to the latest)"
 repository-code: "https://github.com/tiagochavo87/CNV-MMRF-COMMPASS-PIPELINE"
