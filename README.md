@@ -1,5 +1,7 @@
 # CNV Pipeline — MMRF CoMMpass (GDC)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24633885.svg)](https://doi.org/10.5281/zenodo.24633885)
+
 Reproducible pipeline for the processing and downstream analysis of somatic copy-number segments from the
 **MMRF CoMMpass** cohort (NCI Genomic Data Commons), supporting the manuscript
 *"Multi-resolution analysis of tumor copy-number segments in 908 multiple myeloma patients separates prognostic
@@ -123,4 +125,5 @@ pipeline outputs.
 
 ## Citation and license
 
+Archived version 18.0.0: https://doi.org/10.5281/zenodo.24633885 (all versions: https://doi.org/10.5281/zenodo.24633884).
 Cite the software record in `CITATION.cff`. MIT License.
