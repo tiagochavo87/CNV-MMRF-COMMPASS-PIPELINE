@@ -1,22 +1,22 @@
-modelo	n	ev	EPV	var	HR	p	p_PH
-Completo + ganho 1q	879	170	28.3	bp_high	1.27	0.1286	0.335
-Completo + ganho 1q	879	170	28.3	iss	2.05	0.0	0.266
-Completo + ganho 1q	879	170	28.3	hrd	0.72	0.0359	0.134
-Completo + ganho 1q	879	170	28.3	age	1.41	0.0	0.452
-Completo + ganho 1q	879	170	28.3	male	1.59	0.0054	0.481
-Completo + ganho 1q	879	170	28.3	gain1q	1.66	0.0019	0.856
-13q14 + idade + sexo	907	177	59.0	del13q14	1.47	0.0111	0.42
-13q14 + idade + sexo	907	177	59.0	age	1.63	0.0	0.588
-13q14 + idade + sexo	907	177	59.0	male	1.48	0.0167	0.377
-13q14 completo	879	170	24.3	del13q14	1.19	0.3234	0.707
-13q14 completo	879	170	24.3	iss	2.06	0.0	0.275
-13q14 completo	879	170	24.3	hrd	0.73	0.0478	0.113
-13q14 completo	879	170	24.3	age	1.42	0.0	0.461
-13q14 completo	879	170	24.3	male	1.58	0.0063	0.475
-13q14 completo	879	170	24.3	gain1q	1.59	0.006	0.916
-13q14 completo	879	170	24.3	bp_high	1.18	0.3343	0.452
-CDKN2C bialelico	907	177	177.0	CDKN2C_bi	6.86	0.0	0.842
-CDKN2C + ISS + idade + sexo	879	170	42.5	CDKN2C_bi	6.15	0.0	0.549
-CDKN2C + ISS + idade + sexo	879	170	42.5	iss	2.02	0.0	0.273
-CDKN2C + ISS + idade + sexo	879	170	42.5	age	1.43	0.0	0.529
-CDKN2C + ISS + idade + sexo	879	170	42.5	male	1.43	0.0296	0.483
+model	n	ev	EPV	var	HR	p	p_PH
+Full + 1q gain	879	170	28.3	bp_high	1.27	0.1286	0.335
+Full + 1q gain	879	170	28.3	iss	2.05	0.0	0.266
+Full + 1q gain	879	170	28.3	hrd	0.72	0.0359	0.134
+Full + 1q gain	879	170	28.3	age	1.41	0.0	0.452
+Full + 1q gain	879	170	28.3	male	1.59	0.0054	0.481
+Full + 1q gain	879	170	28.3	gain1q	1.66	0.0019	0.856
+13q14 + age + sex	907	177	59.0	del13q14	1.47	0.0111	0.42
+13q14 + age + sex	907	177	59.0	age	1.63	0.0	0.588
+13q14 + age + sex	907	177	59.0	male	1.48	0.0167	0.377
+13q14 full	879	170	24.3	del13q14	1.19	0.3234	0.707
+13q14 full	879	170	24.3	iss	2.06	0.0	0.275
+13q14 full	879	170	24.3	hrd	0.73	0.0478	0.113
+13q14 full	879	170	24.3	age	1.42	0.0	0.461
+13q14 full	879	170	24.3	male	1.58	0.0063	0.475
+13q14 full	879	170	24.3	gain1q	1.59	0.006	0.916
+13q14 full	879	170	24.3	bp_high	1.18	0.3343	0.452
+CDKN2C biallelic	907	177	177.0	CDKN2C_bi	6.86	0.0	0.842
+CDKN2C + ISS + age + sex	879	170	42.5	CDKN2C_bi	6.15	0.0	0.549
+CDKN2C + ISS + age + sex	879	170	42.5	iss	2.02	0.0	0.273
+CDKN2C + ISS + age + sex	879	170	42.5	age	1.43	0.0	0.529
+CDKN2C + ISS + age + sex	879	170	42.5	male	1.43	0.0296	0.483

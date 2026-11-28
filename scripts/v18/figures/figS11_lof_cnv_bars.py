@@ -3,6 +3,11 @@ Bar plots (Wobst et al. Fig 2C style) — LoF mutation x secondary CNV associati
 Three panels: TP53 x del(17p13), ATM x del(1p32), RB1 x del(17p13).
 Each panel: % of patients with the CNV, comparing without vs with LoF mutation.
 Values read from tsg_lof_vs_cnvs.tsv (nothing hand-typed). Shows p and q (BH, per family).
+
+Manuscript item: Supplementary Figure S11.
+Inputs:  tsg_lof_vs_cnvs.tsv in V18_uma_amostra_por_paciente/08_complementares/tsg_corrigido_907/ (tumor suppressor gene run)
+Outputs: PNG and PDF set in OUT_PNG / OUT_PDF
+Usage:   python figS11_lof_cnv_bars.py
 """
 import os
 COMMPASS_ROOT = os.environ.get("COMMPASS_ROOT", ".")  # local copy of the project folder (see scripts/v18/README.md)

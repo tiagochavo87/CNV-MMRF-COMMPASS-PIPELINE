@@ -30,9 +30,12 @@ Folder names are in Portuguese because they are the names of the original workin
    each patient in the selection table (earliest visit; bone marrow before peripheral blood; ties by file name).
 2. `pipeline/run_pipeline.py`: runs the unchanged V17 notebook cell by cell outside Colab on the filtered segment
    table (GDC listing, download and raw clinical cells are replaced by reading local files).
-3. `scripts/reanalysis/01–04` and `scripts/figures/make_manuscript_figures.py` (repository root), with
-   `COMMPASS_RESULTS` / `COMMPASS_PROCESSED` pointing to the V18 run. Outputs used: Supplementary Tables S5–S8 and
-   Supplementary Figures S5–S7.
+3. `reanalysis/`: `sex_adjusted_models.py` (Supplementary Table S7 and the LRTs of S8),
+   `bootstrap_cindex_optimism.py` (optimism-corrected C-index, S8) and `artifact_sensitivity.py` (S6). These are the
+   scripts that produced the V18 numbers; paths are set by environment variables in `reanalysis/_paths.py`.
+   `scripts/figures/make_manuscript_figures.py` (repository root), with `COMMPASS_RESULTS` / `COMMPASS_PROCESSED`
+   pointing to the V18 run, draws Supplementary Figures S5–S7. The scripts in `scripts/reanalysis/` (repository root)
+   are the V17 versions and give different column names; they are not the source of the V18 tables.
 4. `pipeline/run_complementary.sh`: cluster, 2q13 and karyotype analyses and the tumor suppressor gene scripts on the
    V18 run. `pipeline/cytoband_instability_table3.py` (Table 3) and `pipeline/gene_loss_frequency.py` (loss frequency
    per gene at 13q, 17p, 1p and 1q).
@@ -45,6 +48,8 @@ Folder names are in Portuguese because they are the names of the original workin
    others).
 
 ## Notes
+
+- Every script starts with a header giving the manuscript item it produces, its inputs, outputs and usage.
 
 - `figures/figS12_artifact_ideogram.py` was run as consecutive notebook cells. It reads the classified V18 segment
   table and three public reference files in `../ref/` (GIAB v3.3 segmental duplications, ENCODE blacklist v2, UCSC

@@ -1,9 +1,9 @@
-gene	banda	cgc_tier1	N	perda_1	perda_2	ganho	lof_pac	qualquer_mut_pac	comb_mono	comb_bi	HR_perda1	HR_perda2	HR_comb_bi	HR_comb_mono
-BRCA1	17q21.31	True	907	13	0	2	1	9	14	0	1.21 (0.39–3.79); p = 0.744	não testado (n < 10)	não testado (n < 10)	1.13 (0.36–3.54); p = 0.833
-BRCA2	13q13.1	True	907	383	3	1	0	7	383	3	1.22 (0.91–1.64); p = 0.190	não testado (n < 10)	não testado (n < 10)	1.22 (0.91–1.64); p = 0.190
-ATM	11q22.3	True	907	18	1	132	8	47	25	2	1.53 (0.63–3.73); p = 0.348	não testado (n < 10)	não testado (n < 10)	1.20 (0.53–2.70); p = 0.665
-PALB2	16p12.2	True	907	11	0	11	0	2	11	0	0.43 (0.06–3.06); p = 0.399	não testado (n < 10)	não testado (n < 10)	0.43 (0.06–3.06); p = 0.399
-TP53	17p13.1	True	907	71	0	1	10	45	68	7	2.01 (1.29–3.11); p = 0.002	não testado (n < 10)	não testado (n < 10)	1.87 (1.18–2.95); p = 0.007
-CDKN2A	9p21.3	True	907	22	3	164	1	8	23	3	0.98 (0.36–2.65); p = 0.973	não testado (n < 10)	não testado (n < 10)	1.23 (0.51–3.00); p = 0.648
-KDM1A	1p36.12	False	907	35	0	0	0	8	35	0	0.83 (0.34–2.01); p = 0.674	não testado (n < 10)	não testado (n < 10)	0.83 (0.34–2.01); p = 0.674
-DIS3	13q22.1	False	907	381	1	0	7	93	375	8	1.33 (0.99–1.78); p = 0.062	não testado (n < 10)	não testado (n < 10)	1.30 (0.97–1.75); p = 0.082
+gene	band	cgc_tier1	N	loss_1copy	loss_2copies	gain	lof_patients	any_mutation_patients	comb_mono	comb_bi	HR_loss1	HR_loss2	HR_comb_bi	HR_comb_mono
+BRCA1	17q21.31	True	907	13	0	2	1	9	14	0	1.21 (0.39–3.79); p = 0.744	not tested (n < 10)	not tested (n < 10)	1.13 (0.36–3.54); p = 0.833
+BRCA2	13q13.1	True	907	383	3	1	0	7	383	3	1.22 (0.91–1.64); p = 0.190	not tested (n < 10)	not tested (n < 10)	1.22 (0.91–1.64); p = 0.190
+ATM	11q22.3	True	907	18	1	132	8	47	25	2	1.53 (0.63–3.73); p = 0.348	not tested (n < 10)	not tested (n < 10)	1.20 (0.53–2.70); p = 0.665
+PALB2	16p12.2	True	907	11	0	11	0	2	11	0	0.43 (0.06–3.06); p = 0.399	not tested (n < 10)	not tested (n < 10)	0.43 (0.06–3.06); p = 0.399
+TP53	17p13.1	True	907	71	0	1	10	45	68	7	2.01 (1.29–3.11); p = 0.002	not tested (n < 10)	not tested (n < 10)	1.87 (1.18–2.95); p = 0.007
+CDKN2A	9p21.3	True	907	22	3	164	1	8	23	3	0.98 (0.36–2.65); p = 0.973	not tested (n < 10)	not tested (n < 10)	1.23 (0.51–3.00); p = 0.648
+KDM1A	1p36.12	False	907	35	0	0	0	8	35	0	0.83 (0.34–2.01); p = 0.674	not tested (n < 10)	not tested (n < 10)	0.83 (0.34–2.01); p = 0.674
+DIS3	13q22.1	False	907	381	1	0	7	93	375	8	1.33 (0.99–1.78); p = 0.062	not tested (n < 10)	not tested (n < 10)	1.30 (0.97–1.75); p = 0.082

@@ -1,7 +1,9 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
-reanalysis_baseline_sample.py
+baseline_sample_only.py (originally reanalysis_baseline_sample.py)
+
+Manuscript item: baseline-visit-only sensitivity analysis (885 patients) quoted in the Results.
 
 Re-runs the main survival models with ONE sample per patient: the visit-1
 (diagnosis) sample, bone marrow preferred over peripheral blood. The visit and
@@ -11,7 +13,7 @@ file (e.g. MMRF_2581_1_BM_CD138pos_T1_KHWGL_L13353 -> visit 1, BM).
 Outputs: baseline_patient_table.tsv, baseline_cox_models.tsv, baseline_cutpoints.tsv
 
 Usage (PowerShell):
-    python .\\reanalysis_baseline_sample.py --segments "<...>\\combined_cnvs.txt" `
+    python .\\baseline_sample_only.py --segments "<...>\\combined_cnvs.txt" `
         --sample-map "<...>\\file_sample_map.tsv" `
         --clinical "<...>\\os_df_patient_level.tsv" --hrd "<...>\\hrd_classification.tsv"
 """

@@ -1,6 +1,12 @@
-"""Figura S8 (V20) regerada com os dados da V18: (A) KM por quartil de BP_total, truncada em 48 meses;
-(B) busca de pontos de corte; (C) spline cúbica restrita em log10(BP_total). Substitui as três imagens
-da V19.6, que tinham rótulos de quartil e faixa de corte 'robusta' da V17."""
+"""Supplementary Figure S8: functional form of BP_total. (A) Kaplan-Meier by BP_total quartile, truncated at 48
+months; (B) cutpoint search (17 candidates, raw and Bonferroni p); (C) restricted cubic spline of log10(BP_total)
+adjusted for hyperdiploidy, age and sex.
+
+Inputs:  V18 results: prediction_dataset_top50_bins1Mb.tsv, hrd/hrd_classification.tsv,
+         nonlinearity/bp_quartile_descriptive.tsv, nonlinearity/bp_total_cutpoint_search.tsv
+Outputs: FigS8_V20.png in the working directory
+Usage:   python figS8_functional_form.py
+"""
 import os
 COMMPASS_ROOT = os.environ.get("COMMPASS_ROOT", ".")  # local copy of the project folder (see scripts/v18/README.md)
 import numpy as np, pandas as pd, matplotlib
@@ -12,14 +18,14 @@ R = COMMPASS_ROOT + "/V18_uma_amostra_por_paciente/05_resultados_pipeline/result
 d = pd.read_csv(R + "/prediction_dataset_top50_bins1Mb.tsv", sep="\t").dropna(subset=["BP_total"])
 h = pd.read_csv(R + "/hrd/hrd_classification.tsv", sep="\t")[["Participant_ID", "HRD_status"]]
 d = d.merge(h, on="Participant_ID")
-d["Q"] = pd.qcut(d.BP_total.rank(method="first"), 4, labels=False)  # quartis nos 908, como no pipeline
+d["Q"] = pd.qcut(d.BP_total.rank(method="first"), 4, labels=False)  # quartiles in the 908 patients, as in the pipeline
 qd = pd.read_csv(R + "/nonlinearity/bp_quartile_descriptive.tsv", sep="	")
 d = d[d.time > 0].copy()
 d["HRD"] = (d.HRD_status == "HRD").astype(int); d["male"] = (d.sex == "male").astype(int)
 d["age_z"] = (d.age - d.age.mean()) / d.age.std(); d["months"] = d.time / 30.4375
-print("N", len(d), "eventos", d.event.sum())
+print("N", len(d), "events", d.event.sum())
 fig, ax = plt.subplots(1, 3, figsize=(17, 5.2), dpi=300)
-# (A) quartis
+# (A) quartiles
 q = d["Q"]
 cols = ["#1F77B4", "#2CA02C", "#E5A100", "#D62728"]
 for k in range(4):
@@ -32,7 +38,7 @@ ax[0].set_xlabel("Months"); ax[0].set_ylabel("Overall survival probability")
 ax[0].legend(loc="lower left", fontsize=7.5, frameon=False)
 ax[0].text(47, 0.97, "Ordinal Cox (HRD, age, sex):\nHR 1.09 per quartile (0.96–1.25); p = 0.20", ha="right", va="top", fontsize=7.5)
 ax[0].set_title("A) Survival by BP_total quartile", loc="left", fontweight="bold", fontsize=11)
-# (B) busca de cortes
+# (B) cutpoint search
 c = pd.read_csv(R + "/nonlinearity/bp_total_cutpoint_search.tsv", sep="\t")
 ax[1].plot(c.cutpoint, -np.log10(c.p_raw), "o-", color="#1F77B4", label="Raw p")
 ax[1].plot(c.cutpoint, -np.log10(c.p_bonferroni), "s-", color="#D62728", label="Bonferroni-corrected p (17 tests)")
@@ -43,7 +49,7 @@ for v, lab in ((1127.1, "1128 (used)"), (1219.6, "1220 (lowest p)")):
 ax[1].set_xlabel("BP_total cutpoint (10th to 90th percentile)"); ax[1].set_ylabel("−log10(p), log-rank")
 ax[1].legend(fontsize=7.5, frameon=False, loc="upper left")
 ax[1].set_title("B) Cutpoint search", loc="left", fontweight="bold", fontsize=11)
-# (C) spline cúbica restrita (Harrell), 3 nós nos percentis 10, 50 e 90 de log10(BP_total)
+# (C) restricted cubic spline (Harrell), 3 knots at the 10th, 50th and 90th percentiles of log10(BP_total)
 lx = np.log10(d.BP_total.values); kn = np.percentile(lx, [10, 50, 90])
 def rcs(x, k):
     t1, t2, t3 = k; p = lambda u: np.maximum(u, 0) ** 3

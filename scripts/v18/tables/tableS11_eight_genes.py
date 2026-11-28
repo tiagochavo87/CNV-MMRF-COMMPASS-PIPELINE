@@ -1,6 +1,16 @@
-"""Cobertura e resultado de 8 genes (pedido de 19/11/2026), pela mesma regra de tsg_inactivation_analysis.py
-(deleção que sobrepõe o gene; LoF de alta confiança; Cox contra o selvagem com n >= 10 por grupo).
-Seis genes estão no COSMIC CGC Tier 1 (análise oficial, com FDR); KDM1A e DIS3 não estão e são calculados à parte, sem FDR."""
+"""Coverage and survival results for eight genes, with the same rule as the tumor suppressor gene analysis
+(tsg_inactivation_analysis.py): deletion overlapping the gene; high-confidence LoF mutation; Cox model against
+wild type with n >= 10 per group.
+
+Manuscript item: Supplementary Table S11 (BRCA1, BRCA2, ATM, PALB2, TP53, CDKN2A, KDM1A, DIS3).
+Six genes are COSMIC CGC Tier 1 (part of the main analysis, with FDR); KDM1A and DIS3 are not and are computed
+separately, without FDR.
+Inputs:  03_dados_processados/entradas_externas/Cosmic_CancerGeneCensus_v104_GRCh38.tsv.gz (COSMIC licence, not
+         distributed) and MMRF-Commpass_somaticmutations_all.xlsx (GDC); V18 os_df_patient_level.tsv and
+         combined_cnvs_filtrado_somatica_uma_amostra.txt
+Outputs: V18_uma_amostra_por_paciente/09_maxstat/tabela_8_genes.tsv (= manuscript_tables/v18/tableS11_eight_genes.tsv)
+Usage:   python tableS11_eight_genes.py
+"""
 import os
 COMMPASS_ROOT = os.environ.get("COMMPASS_ROOT", ".")  # local copy of the project folder (see scripts/v18/README.md)
 import pandas as pd, numpy as np
@@ -51,12 +61,12 @@ for g,(c,s,e,band) in G.items():
     a=cox(st_cn); b=cox(st_cb)
     n_mono=sum(v=="Monoallelic" for v in st_cn.values()); n_bi=sum(v=="Biallelic" for v in st_cn.values())
     n_mono2=sum(v=="Monoallelic" for v in st_cb.values()); n_bi2=sum(v=="Biallelic" for v in st_cb.values())
-    f=lambda t: f"{t[0]:.2f} ({t[1]:.2f}–{t[2]:.2f}); p = {t[3]:.3f}" if t else "não testado (n < 10)"
-    rows.append(dict(gene=g,banda=band,cgc_tier1=g not in("KDM1A","DIS3"),N=N,
-        perda_1=n_mono,perda_2=n_bi,ganho=int(ngain),
-        lof_pac=int((lof>0).reindex(list(cl.pid)).fillna(False).sum()),qualquer_mut_pac=int(len(set(mu[mu.gene==g].pid)&set(cl.pid))),
+    f=lambda t: f"{t[0]:.2f} ({t[1]:.2f}–{t[2]:.2f}); p = {t[3]:.3f}" if t else "not tested (n < 10)"
+    rows.append(dict(gene=g,band=band,cgc_tier1=g not in("KDM1A","DIS3"),N=N,
+        loss_1copy=n_mono,loss_2copies=n_bi,gain=int(ngain),
+        lof_patients=int((lof>0).reindex(list(cl.pid)).fillna(False).sum()),any_mutation_patients=int(len(set(mu[mu.gene==g].pid)&set(cl.pid))),
         comb_mono=n_mono2,comb_bi=n_bi2,
-        HR_perda1=f(a.get("Monoallelic")),HR_perda2=f(a.get("Biallelic")),HR_comb_bi=f(b.get("Biallelic")),HR_comb_mono=f(b.get("Monoallelic"))))
+        HR_loss1=f(a.get("Monoallelic")),HR_loss2=f(a.get("Biallelic")),HR_comb_bi=f(b.get("Biallelic")),HR_comb_mono=f(b.get("Monoallelic"))))
 t=pd.DataFrame(rows); pd.set_option("display.width",300); print(t.to_string(index=False))
-print("pacientes com dado de mutação entre os",N,":",len(mut_pids&set(cl.pid)))
+print("patients with mutation data among the",N,":",len(mut_pids&set(cl.pid)))
 t.to_csv(B+"V18_uma_amostra_por_paciente/09_maxstat/tabela_8_genes.tsv",sep="\t",index=False)

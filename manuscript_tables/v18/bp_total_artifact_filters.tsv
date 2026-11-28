@@ -1,7 +1,7 @@
-filtro	quebras_removidas_pct	corr_com_BP_original	HR_log10BP_adj_HRD_idade_sexo	IC95	p	HR_log10BP_adj_ISS_HRD_idade_sexo	p_ISS	LRT_sobre_ISS_HRD_idade_sexo_p
+filter	breakpoints_removed_pct	corr_with_original_BP	HR_log10BP_adj_HRD_age_sex	CI95	p	HR_log10BP_adj_ISS_HRD_age_sex	p_ISS	LRT_over_ISS_HRD_age_sex_p
 original	0.0	1.0	1.071	0.95–1.21	0.2727	1.082	0.235	0.248
-A_sem_8p23.1_segdup	0.9	1.0	1.07	0.95–1.21	0.2792	1.081	0.2396	0.2524
-B_sem_quebras_compartilhadas_50+	34.0	0.98	1.079	0.95–1.23	0.2527	1.088	0.233	0.2405
-C_sem_homdel_<10kb	17.8	0.971	1.071	0.95–1.21	0.2645	1.088	0.1913	0.2064
-D_sem_X_Y	2.7	0.999	1.073	0.95–1.21	0.2611	1.084	0.2234	0.2365
+A_no_8p23.1_segdup	0.9	1.0	1.07	0.95–1.21	0.2792	1.081	0.2396	0.2524
+B_no_breakpoints_shared_50+	34.0	0.98	1.079	0.95–1.23	0.2527	1.088	0.233	0.2405
+C_no_homdel_<10kb	17.8	0.971	1.071	0.95–1.21	0.2645	1.088	0.1913	0.2064
+D_no_X_Y	2.7	0.999	1.073	0.95–1.21	0.2611	1.084	0.2234	0.2365
 E_B+C+D	45.6	0.949	1.086	0.95–1.24	0.2105	1.099	0.1764	0.1848

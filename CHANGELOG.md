@@ -16,7 +16,11 @@ Analysis of one sample per patient, supporting the BMC Bioinformatics manuscript
 - `scripts/v18/sensitivity/`: 1q32.1 artifact test, 1q gain in unique sequence, pooled-file and baseline-only checks.
 - `scripts/v18/tables/`: Supplementary Table S9 (Schoenfeld, RMST, Firth) and Supplementary Table S11 (eight genes).
 - `scripts/v18/figures/`: Figures 1–4 and Supplementary Figures S1, S2, S8–S12, including the artifact ideogram (S12).
+- `scripts/v18/reanalysis/`: sex-adjusted models, bootstrap C-index and artifact sensitivity as run on V18
+  (Supplementary Tables S6–S8).
 - `scripts/v18/audit/`: independent recalculation of the audited numbers.
+- Every V18 script has an English header (manuscript item, inputs, outputs, usage); result tables in
+  `manuscript_tables/v18/` use English column names matching the scripts.
 - Hard-coded local paths replaced by the `COMMPASS_ROOT` environment variable; `scripts/v18/README.md` describes
   the expected folder layout and run order.
 

@@ -1,5 +1,11 @@
-"""Figura S10 (V20): CDKN2C e sobrevida global, duas abordagens. Mesmo conteúdo da V19.6, sem a nota de rodapé
-que não se aplica e com p/q < 0.001 em vez de 0.0000. KM por statsmodels (sem lifelines)."""
+"""Supplementary Figure S10: CDKN2C inactivation and overall survival (N = 907), two definitions: (A) strict allelic
+loss (copy number only); (B) combined inactivation (copy number + LoF). Kaplan-Meier with statsmodels.
+
+Inputs:  V18 os_df_patient_level.tsv and selecao_amostras_908.tsv; tumor suppressor gene outputs in
+         V18_uma_amostra_por_paciente/08_complementares/tsg_corrigido_907/ (ab1_*/ab2_* per-patient and Cox tables)
+Outputs: FigS10_V20.png in the working directory
+Usage:   python figS10_cdkn2c_km.py
+"""
 import os
 COMMPASS_ROOT = os.environ.get("COMMPASS_ROOT", ".")  # local copy of the project folder (see scripts/v18/README.md)
 import pandas as pd, numpy as np, matplotlib

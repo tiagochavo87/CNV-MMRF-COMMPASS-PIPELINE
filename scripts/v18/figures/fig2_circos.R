@@ -1,7 +1,13 @@
 # ══════════════════════════════════════════════════════════════════
-# circos_cnv_5tracks.R
+# fig2_circos.R (originally circos_cnv_5tracks.R)
 #
-# Genome-wide CNV architecture in Multiple Myeloma (MMRF CoMMpass, N=908)
+# Figure 2: genome-wide CNV architecture in multiple myeloma (MMRF CoMMpass, N=908)
+#
+# Inputs:  V18 results (cnv_recurrence_by_segmentid_exact__by_patient.tsv, cnv_recurrence_by_cytoband.tsv,
+#          cnv_recurrence_by_bins_1Mb.tsv), V18 classified segment table, 03_dados_processados/cytoBand_hg38.tsv
+#          (paths under COMMPASS_ROOT; see scripts/v18/README.md)
+# Output:  Fig2_circos_V20.png (path set in the png() call)
+# Usage:   Rscript fig2_circos.R
 #
 # LOGIC: each CNV track encodes COPY-NUMBER STATE by RADIAL POSITION,
 #        and PATIENT FREQUENCY by COLOR INTENSITY.

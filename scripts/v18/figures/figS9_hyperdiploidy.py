@@ -1,7 +1,12 @@
-"""Figura Suplementar S9 (V20, 13/11/2026): hiperdiploidia.
-Painel A: frequência de trissomia por cromossomo ímpar só nesta coorte (N = 908). A série atribuída a
-Skerget et al. (2024) foi retirada: esses valores não constam do texto do artigo (conferido no PMC11387199).
-Painel B: HR da hiperdiploidia (mesmos valores da versão anterior, conferidos na auditoria de 12/11)."""
+"""Supplementary Figure S9: hyperdiploidy.
+Panel A: trisomy frequency per odd chromosome in this cohort (N = 908).
+Panel B: hazard ratio for hyperdiploidy in four models (values from the sex-adjusted Cox models and the Figure 4
+data, typed in the script).
+
+Inputs:  V18 results/hrd/hrd_classification.tsv
+Outputs: FigS9_V20.png next to this script
+Usage:   python figS9_hyperdiploidy.py
+"""
 import os
 COMMPASS_ROOT = os.environ.get("COMMPASS_ROOT", ".")  # local copy of the project folder (see scripts/v18/README.md)
 from pathlib import Path

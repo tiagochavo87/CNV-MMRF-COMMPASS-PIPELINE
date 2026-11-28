@@ -4,7 +4,10 @@
 test_1q32_artifact.py
 =====================
 
-Tests A0-A4 for the 1q32.1 "protective loss" signal (CNV-MMRF-COMMPASS-PIPELINE, V17).
+Tests A0-A4 for the 1q32.1 "protective loss" signal (CNV-MMRF-COMMPASS-PIPELINE, V17; rerun on V18).
+
+Manuscript item: 1q32.1 results (segmental duplication, mirror of 1q gain). Also writes patient_features_1q.tsv,
+used by gain1q_unique_sequence.py and tables/tableS9_ph_diagnostics.py.
 
 Question: is the monoallelic loss at chr1:206,155,001-206,387,000 (hg38) a real
 somatic event, or a by-product of the SRGAP2/FAM72 segmental duplication

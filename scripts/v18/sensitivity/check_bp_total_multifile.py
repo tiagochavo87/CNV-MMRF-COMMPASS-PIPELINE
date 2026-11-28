@@ -3,6 +3,8 @@
 """
 check_bp_total_multifile.py
 
+Manuscript item: serial-sample check in the Results (why one sample per patient).
+
 Sensitivity check for BP_total: 83 of the 908 patients have 2-5 Copy Number
 Segment files, and the pipeline sums high-confidence segments over all of them.
 This script recomputes the breakpoint burden per file and refits the Cox models

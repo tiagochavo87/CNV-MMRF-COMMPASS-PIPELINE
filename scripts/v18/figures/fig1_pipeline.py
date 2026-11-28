@@ -1,4 +1,9 @@
-"""Proposta de Figura 1 (V20): fluxograma com os passos de controle de qualidade, sem bloco de modelos preditivos."""
+"""Figure 1: overview of the pipeline, with the quality-control steps.
+
+Inputs:  none (schematic; numbers are typed from the V18 run)
+Outputs: Fig1_V20_proposta.png in the working directory
+Usage:   python fig1_pipeline.py
+"""
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 fig, ax = plt.subplots(figsize=(11, 8.6), dpi=300); ax.set_xlim(0, 110); ax.set_ylim(0, 92); ax.axis("off")

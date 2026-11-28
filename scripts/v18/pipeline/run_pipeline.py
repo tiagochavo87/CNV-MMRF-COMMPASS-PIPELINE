@@ -1,21 +1,23 @@
 #!/usr/bin/env python3
-"""
-Executa o notebook CNV_MMRF_COMMPASS_V17_Rodado.ipynb fora do Colab, célula a célula,
-sobre uma tabela de segmentos já consolidada (em vez de baixar do GDC).
+"""Run the notebook CNV_MMRF_COMMPASS_V17_Rodado.ipynb outside Colab, cell by cell, on an already consolidated
+segment table (instead of downloading from the GDC).
 
-Uso:
+Manuscript items: all notebook-derived tables and figures of the V18 run (Tables 2, 4, 5; Supplementary Tables
+S1, S2, S4, S5; Supplementary Figure S3).
+
+Usage:
   python run_pipeline.py --notebook CNV_MMRF_COMMPASS_V17_Rodado.ipynb \
       --segments combined_cnvs_uma_amostra.txt --gdc-files gdc_cnv_files.tsv \
       --os-df os_df_patient_level.tsv --cytoband cytoBand_hg38.tsv \
-      --chromsizes hg38.chrom.sizes --out-dir saida --run-id V18
+      --chromsizes hg38.chrom.sizes --out-dir output --run-id V18
 
-O código das análises é o do notebook, sem alteração. São substituídas apenas as células
-de entrada:
-  3) listagem do GDC  -> lê gdc_cnv_files.tsv e mantém os arquivos presentes em --segments
-  4) download         -> pulada
-  6) leitura dos .seg -> lê --segments (mesmas colunas de combined_cnvs.txt)
-  13) clínica/OS      -> lê os_df_patient_level.tsv (saída da própria célula no V17)
-A célula final de backup (.zip + download do Colab) é pulada.
+The analysis code is the notebook's, unchanged. Only the input cells are replaced:
+  3) GDC listing       -> reads gdc_cnv_files.tsv and keeps the files present in --segments
+  4) download          -> skipped
+  6) reading .seg      -> reads --segments (same columns as combined_cnvs.txt)
+  13) clinical/OS      -> reads os_df_patient_level.tsv (written by the same cell in the V17 run)
+The final backup cell (.zip + Colab download) is skipped.
+Outputs: outputs/run_<RUN_ID>/{raw,processed,results} in --out-dir, plus per-cell logs in logs_execucao/.
 """
 import argparse, json, os, sys, time, traceback, io, contextlib, shutil, re
 
@@ -52,26 +54,26 @@ BASE = os.path.join("outputs", f"run_{a.run_id}")
 
 REPL = {}
 
-# célula 2: só troca o RUN_ID
+# cell 2: only RUN_ID is changed
 def patch_cell2(src):
     return re.sub(r'RUN_ID = "[^"]*"', f'RUN_ID = "{a.run_id}"', src, count=1)
 
 REPL[4] = f'''
-# 3) GDC: lista de arquivos lida do disco (sem consulta à API)
+# 3) GDC: file list read from disk (no API query)
 files_df = pd.read_csv(r"{a.gdc_files}", sep="\\t")
 _keep = pd.read_csv(r"{a.segments}", sep="\\t", usecols=["source_file"])["source_file"].unique()
 files_df = files_df[files_df["file_name"].isin(_keep)].reset_index(drop=True)
-print(f"[OK] arquivos CNV mantidos: {{len(files_df)}} | pacientes: {{files_df['cases.submitter_id'].nunique()}}")
+print(f"[OK] CNV files kept: {{len(files_df)}} | patients: {{files_df['cases.submitter_id'].nunique()}}")
 files_df_path = os.path.join(RAW_DIR, "gdc_cnv_files.tsv")
 files_df.to_csv(files_df_path, sep="\\t", index=False)
 export_df_stats(files_df, "gdc_cnv_files")
 '''
 
 REPL[7] = f'''
-# 6) LOAD: tabela consolidada já existente (mesmo esquema de combined_cnvs.txt)
+# 6) LOAD: existing consolidated table (same schema as combined_cnvs.txt)
 VALID_CHR = set([str(i) for i in range(1,23)] + ["X","Y"])
 df_all = pd.read_csv(r"{a.segments}", sep="\\t", dtype={{"Chromosome": "string"}}, low_memory=False)
-print(f"[OK] Segmentos carregados: {{len(df_all):,}} | arquivos: {{df_all['source_file'].nunique()}}")
+print(f"[OK] Segments loaded: {{len(df_all):,}} | files: {{df_all['source_file'].nunique()}}")
 df_all["Chromosome"] = df_all["Chromosome"].astype("string")
 df_all["Start"] = pd.to_numeric(df_all["Start"], errors="coerce")
 df_all["End"]   = pd.to_numeric(df_all["End"], errors="coerce")
@@ -88,12 +90,12 @@ tsv_path  = os.path.join(PROC_DIR, "combined_cnvs.txt")
 df_cnvs_final.to_parquet(parq_path, index=False)
 df_cnvs_final.to_csv(tsv_path, sep="\\t", index=False)
 export_df_stats(df_cnvs_final, "df_cnvs_final")
-print("pacientes:", df_cnvs_final["Participant_ID"].nunique(), "| arquivos:", df_cnvs_final["source_file"].nunique())
+print("patients:", df_cnvs_final["Participant_ID"].nunique(), "| files:", df_cnvs_final["source_file"].nunique())
 '''
 
 REPL[18] = '''
-# célula 18 (clinical.tsv bruto) substituída pela leitura de os_df_patient_level.tsv na célula 19.
-# Mantidos os utilitários que células posteriores usam.
+# cell 18 (raw clinical.tsv) replaced by reading os_df_patient_level.tsv in cell 19.
+# Utilities used by later cells are kept.
 import glob, re
 def _find_first(paths):
     for p in paths:
@@ -106,11 +108,11 @@ def pick_col(df, candidates):
         if c in df.columns:
             return c
     return None
-print("[INFO] clínica: usa os_df_patient_level.tsv")
+print("[INFO] clinical: uses os_df_patient_level.tsv")
 '''
 
 REPL[19] = f'''
-# 13) OS/CLINICAL LOCKDOWN: lê a tabela paciente-nível gerada por esta mesma célula no V17
+# 13) OS/CLINICAL LOCKDOWN: reads the patient-level table written by this same cell in the V17 run
 import re
 os_df = pd.read_csv(r"{a.os_df}", sep="\\t", low_memory=False)
 os_df["Participant_ID"] = os_df["Participant_ID"].astype(str)
@@ -131,7 +133,7 @@ with open(audit_path, "w") as f:
         f.write(f"{{k}}\\t{{v}}\\n")
 out_os = os.path.join(RES_DIR, "os_df_patient_level.tsv")
 os_df.to_csv(out_os, sep="\\t", index=False)
-print("[OK] os_df carregado:", os_df.shape, audit)
+print("[OK] os_df loaded:", os_df.shape, audit)
 '''
 
 class Tee(io.TextIOBase):
@@ -193,4 +195,4 @@ for idx, src in cells:
         for r in status:
             f.write("\t".join(map(str, r)) + "\n")
 
-print("FIM")
+print("DONE")

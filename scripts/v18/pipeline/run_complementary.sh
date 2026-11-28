@@ -1,8 +1,13 @@
 #!/bin/bash
-# uso: run_compl.sh <dir_run (outputs/run_X)> <dir_saida>
+# Runs the complementary analyses (clusters, 2q13 x ISS, karyotype) and the tumor suppressor gene scripts on a
+# notebook run. Manuscript items: Supplementary Figure S4, cluster results, Supplementary Table S10, Figures S10-S11.
+# Expects the original scripts under $COMMPASS_ROOT/02_codigo (analises_complementares/, tsg/scripts/) and the
+# external inputs under $COMMPASS_ROOT/03_dados_processados/entradas_externas/.
+# Outputs: <output_dir>/{clusters,tsg} with logs log_complementares.txt and log_tsg.txt.
+# Usage: run_complementary.sh <run_dir (outputs/run_X)> <output_dir>
 RUN=$(realpath $1); OUT=$2; U=${COMMPASS_ROOT:-.}
 mkdir -p $OUT/clusters $OUT/tsg $OUT/chr14; OUT=$(realpath $OUT)
-# --- análises complementares (RES_DIR = pasta do script)
+# --- complementary analyses (RES_DIR = the script folder)
 cd $OUT/clusters
 cp $U/02_codigo/analises_complementares/analise_*.py .
 ln -sf $RUN/results/prediction_dataset_top50_bins1Mb.tsv .
@@ -22,4 +27,4 @@ ln -sf $RUN/results/cnv_recurrence_by_cytoband.tsv .
 ln -sf $RUN/results/cnv_recurrence_by_bins_1Mb.tsv .
 ln -sf $RUN/results/cnv_recurrence_by_segmentid_exact__by_patient.tsv .
 for s in tsg_inactivation_analysis.py tsg_km3_sem_filtro.py tsg_lof_vs_cnvs.py tsg_tabela_completa.py top_regioes_biologicas_tsg.py; do echo "### $s"; MPLBACKEND=Agg python3 $s 2>&1 | tail -60; done > log_tsg.txt 2>&1
-echo FIM > $OUT/FIM
+echo DONE > $OUT/DONE

@@ -1,3 +1,10 @@
+"""Figure 3 (Kaplan-Meier by ISS and by BP_total > 1128) and the nested Cox models M1-M6 of Figure 4.
+
+Inputs:  model_data_907b.tsv in the working directory (from tables/tableS9_ph_rmst.py; patient-level, not distributed)
+Outputs: in $COMMPASS_ROOT/V19_5_figuras: Fig3_KM_ISS_BP.png/.pdf, Fig4_forest_models.png/.pdf and
+         Fig4_forest_data.tsv (= manuscript_tables/v18/fig4_forest_data.tsv), the input of fig4_forest.py
+Usage:   python fig3_fig4_km_forest.py
+"""
 import os
 COMMPASS_ROOT = os.environ.get("COMMPASS_ROOT", ".")  # local copy of the project folder (see scripts/v18/README.md)
 import os, warnings, numpy as np, pandas as pd

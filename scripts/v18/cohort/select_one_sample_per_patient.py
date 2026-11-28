@@ -1,17 +1,16 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-gerar_tabelas_uma_amostra.py
+"""Select one copy-number segment file per patient (V18 cohort, 908 patients).
 
-Filters the consolidated segment tables to ONE file per patient, using
-01_entrada/selecao_amostras_908.tsv (earliest visit; bone marrow preferred over
-peripheral blood; ties broken by file name). Standard library only.
-The original tables are never modified: filtered copies are written to --out-dir.
+Manuscript item: cohort definition (Methods; Figure 1, "One sample per patient").
+Filters the consolidated segment tables to the file listed for each patient in the selection table (earliest
+visit; bone marrow preferred over peripheral blood; ties broken by file name). Standard library only. The original
+tables are never modified: filtered copies are written to --out-dir.
 
-Usage (PowerShell), from the V18 folder:
-    python .\\02_scripts\\gerar_tabelas_uma_amostra.py `
-        --in-dir "..\\03_dados_processados" --selection ".\\01_entrada\\selecao_amostras_908.tsv" `
-        --out-dir ".\\01_entrada"
+Inputs:  --in-dir with combined_cnvs.txt, combined_cnvs_classified_adjusted.tsv, combined_cnvs_filtrado_somatica.txt
+         (V17 consolidated tables, 1,010 files); --selection data/selection_one_sample_per_patient_908.tsv
+Outputs: the same three tables with the suffix _uma_amostra ("one sample") in --out-dir
+Usage:   python select_one_sample_per_patient.py --in-dir <tables> --selection <selection.tsv> --out-dir <folder>
 """
 import argparse, csv, os
 

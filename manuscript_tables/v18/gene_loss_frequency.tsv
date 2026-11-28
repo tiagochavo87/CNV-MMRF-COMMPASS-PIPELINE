@@ -1,4 +1,4 @@
-gene	chr	inicio	fim	N	perda_mono	pct_mono	del_homozigota	pct_hom	qualquer_perda	pct_perda	ganho	pct_ganho
+gene	chr	start	end	N	loss_mono	pct_mono	homdel	pct_hom	any_loss	pct_loss	gain	pct_gain
 RB1	13	48303751	48481890	908	398	43.8	24	2.6	422	46.5	2	0.2
 MIR15A/MIR16-1	13	50048973	50049201	908	423	46.6	1	0.1	424	46.7	0	0.0
 DLEU2	13	49982552	50125720	908	422	46.5	3	0.3	425	46.8	0	0.0

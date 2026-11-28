@@ -1,5 +1,10 @@
-"""Nova Figura S2: correlação de Pearson entre a idade ao diagnóstico e a carga de CNVs (total e por cromossomo), N = 908.
-Fonte: V18 results/pearson_corr_cnv_burden_vs_clinical.tsv."""
+"""Supplementary Figure S2: Pearson correlation between age at diagnosis and CNV burden (total and per chromosome),
+N = 908.
+
+Inputs:  V18 results/pearson_corr_cnv_burden_vs_clinical.tsv (notebook output)
+Outputs: FigS2_correlacao_idade.png and .pdf in the working directory
+Usage:   python figS2_age_correlation.py
+"""
 import os
 COMMPASS_ROOT = os.environ.get("COMMPASS_ROOT", ".")  # local copy of the project folder (see scripts/v18/README.md)
 import pandas as pd, matplotlib

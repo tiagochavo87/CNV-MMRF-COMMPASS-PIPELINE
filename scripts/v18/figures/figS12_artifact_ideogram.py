@@ -40,7 +40,7 @@ bp["shared"]=bp.groupby(["Chromosome","pos"]).Participant_ID.transform("nunique"
 small=(hc.CNV_Type_Ajustado.str.startswith("Homo")&(hc.len<10000)).values
 bp["B"]=bp.shared>=50; bp["C"]=small[bp.idx.values]; bp["D"]=bp.Chromosome.isin(["X","Y"])
 bp["E"]=bp.B|bp.C|bp.D
-print("filtro E % quebras:",round(100*bp.E.mean(),1),"B",round(100*bp.B.mean(),1),"C",round(100*bp.C.mean(),1),"D",round(100*bp.D.mean(),1), "n bp",len(bp))
+print("filter E % breakpoints:",round(100*bp.E.mean(),1),"B",round(100*bp.B.mean(),1),"C",round(100*bp.C.mean(),1),"D",round(100*bp.D.mean(),1), "n bp",len(bp))
 # segdup fraction per segment
 sd=pd.read_csv("../ref/GRCh38_segdups.bed.gz",sep="\t",header=None,names=["c","s","e"])
 bl=pd.read_csv("../ref/hg38-blacklist.v2.bed.gz",sep="\t",header=None,names=["c","s","e","why"])
@@ -71,7 +71,7 @@ hc.to_pickle("hc_flag.pkl"); bp.to_pickle("bp.pkl")
 def n(df,c,band,t): return df[(df.Chromosome==c)&(df.Cytoband==band)&(df.CNV_Type_Ajustado==t)].Participant_ID.nunique()
 keep=hc[~hc.flag]
 for a in [("13","q14.3","Loss (1 copy)"),("13","q14.2","Loss (1 copy)"),("1","q21.1","Gain (3 copies)"),("1","q21.1","High-level amplification (≥4 copies)"),("1","q21.1","Loss (1 copy)"),("1","q21.1","Homozygous deletion (0 copies)")]:
-    print(a,"todos",n(hc,*a),"sem sinalizados",n(keep,*a))
+    print(a,"all",n(hc,*a),"without flagged",n(keep,*a))
 x=hc[(hc.Chromosome=="13")&(hc.Start==52223001)&(hc.End==52308000)]; print(x[["sd_frac","bl_frac","bpE_any","flag"]].drop_duplicates())
 import pandas as pd, numpy as np
 hc=pd.read_pickle("hc_flag.pkl"); bp=pd.read_pickle("bp.pkl")
@@ -83,7 +83,7 @@ hc.to_pickle("hc_flag2.pkl")
 def n(df,c,band,t): return df[(df.Chromosome==c)&(df.Cytoband==band)&(df.CNV_Type_Ajustado==t)].Participant_ID.nunique()
 keep=hc[~hc.flag]
 for a in [("13","q14.3","Loss (1 copy)"),("13","q14.2","Loss (1 copy)"),("1","q21.1","Gain (3 copies)"),("1","q21.1","High-level amplification (≥4 copies)"),("1","q21.1","Loss (1 copy)"),("1","q21.1","Homozygous deletion (0 copies)"),("17","p13.1","Loss (1 copy)")]:
-    print(a,"todos",n(hc,*a),"sem sinalizados",n(keep,*a))
+    print(a,"all",n(hc,*a),"without flagged",n(keep,*a))
 loss=lambda d: d[d.CNV_Type_Ajustado.str.contains("Loss|Homo")]
 def cov(d,c,p): x=loss(d); return x[(x.Chromosome==c)&(x.Start<=p)&(x.End>=p)].Participant_ID.nunique()
 for p in [48.4e6,50.049e6,52.26e6,53e6]: print(p,cov(hc,"13",int(p)),cov(keep,"13",int(p)))
@@ -98,7 +98,7 @@ hc.to_pickle("hc_final.pkl")
 keep=hc[~hc.flag]
 def n(df,c,band,t): return df[(df.Chromosome==c)&(df.Cytoband==band)&(df.CNV_Type_Ajustado==t)].Participant_ID.nunique()
 for a in [("13","q14.3","Loss (1 copy)"),("13","q14.2","Loss (1 copy)"),("1","q21.1","Gain (3 copies)"),("1","q21.1","High-level amplification (≥4 copies)"),("1","q21.1","Loss (1 copy)"),("1","q21.1","Homozygous deletion (0 copies)"),("17","p13.1","Loss (1 copy)")]:
-    print(a,"todos",n(hc,*a),"sem sinalizados",n(keep,*a))
+    print(a,"all",n(hc,*a),"without flagged",n(keep,*a))
 loss=lambda d: d[d.CNV_Type_Ajustado.str.contains("Loss|Homo")]
 def cov(d,c,p): x=loss(d); return x[(x.Chromosome==c)&(x.Start<=p)&(x.End>=p)].Participant_ID.nunique()
 for p in [48.4e6,50.049e6,52.26e6,53e6]: print(p,cov(hc,"13",int(p)),cov(keep,"13",int(p)))

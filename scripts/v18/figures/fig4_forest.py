@@ -1,5 +1,10 @@
-"""Figura 4 (V20): mesmo gráfico do fig34.py (V19.5), lido de Fig4_forest_data.tsv, sem título geral e com a
-legenda de símbolos fora das barras de erro."""
+"""Figure 4: nested Cox models comparing breakpoint burden with ISS (N = 879). Same plot as fig3_fig4_km_forest.py,
+without the overall title and with the symbol legend placed outside the error bars.
+
+Inputs:  $COMMPASS_ROOT/V19_5_figuras/Fig4_forest_data.tsv (= manuscript_tables/v18/fig4_forest_data.tsv)
+Outputs: Fig4_forest_V20.pdf, Fig4_forest_V20_HD.png and Fig4_forest_V20_HD.tif next to this script
+Usage:   python fig4_forest.py
+"""
 import os
 COMMPASS_ROOT = os.environ.get("COMMPASS_ROOT", ".")  # local copy of the project folder (see scripts/v18/README.md)
 import os, numpy as np, pandas as pd, matplotlib

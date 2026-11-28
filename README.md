@@ -13,7 +13,7 @@ alterations from recurrent artifacts"* (submitted to BMC Bioinformatics).
 > follow-up time) and 879 with a valid ISS stage. The scripts for that run are in `scripts/v18/` (see
 > `scripts/v18/README.md`) and its result tables in `manuscript_tables/v18/`. The V17 notebook is unchanged and is
 > run on the selected files through `scripts/v18/pipeline/run_pipeline.py`. Files under `manuscript_tables/v17/`
-> and `scripts/reanalysis/` defaults document the superseded V17 run.
+> and `scripts/reanalysis/` document the superseded V17 run; the V18 versions are in `scripts/v18/reanalysis/`.
 
 The repository has two layers:
 
@@ -59,6 +59,10 @@ https://github.com/tiagochavo87/TSG-SUPPLEMENTARY-CODE
 
 ## Reproducing the manuscript results
 
+For the current manuscript (one sample per patient), follow the run order in `scripts/v18/README.md`; every
+script there names the table or figure it produces, and `docs/MANUSCRIPT_MAP.md` maps each item to its source.
+The commands below reproduce the earlier V17 run (all 1,010 files).
+
 ```bash
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
@@ -88,7 +92,8 @@ The complementary scripts expect their input files in the same folder as the scr
 In the HRD, non-linearity and sensitivity sections of the V17 run, the clinical table carried `demographic.gender`
 but not `sex`, so models labelled "adjusted for age and sex" (including the full ISS model M5) were adjusted for age
 only. The notebook is kept unchanged as the record of the original run; corrected estimates, with sex included,
-come from `scripts/reanalysis/01_sex_adjusted_models.py` and are the ones reported in the manuscript. Models in the
+come from `scripts/reanalysis/01_sex_adjusted_models.py` (V17) and `scripts/v18/reanalysis/sex_adjusted_models.py`
+(V18, the version reported in the current manuscript). Models in the
 earlier sections (metric-level Cox, recurrent-segment Cox) did include sex. Details in `docs/REANALYSIS.md`.
 
 ## Data

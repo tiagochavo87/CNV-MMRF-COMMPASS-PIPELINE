@@ -1,4 +1,10 @@
-"""Figura S1 (V20) redesenhada: o paciente B tem 3 deleções, como diz a legenda (a versão anterior desenhava 4)."""
+"""Supplementary Figure S1: prevalence by patient versus recurrence by event (schematic; patient B has three
+deletions, as stated in the legend).
+
+Inputs:  none
+Outputs: FigS1_V20.png in the working directory
+Usage:   python figS1_prevalence_vs_recurrence.py
+"""
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, Rectangle
 fig, ax = plt.subplots(figsize=(10, 5.4), dpi=300); ax.set_xlim(0, 100); ax.set_ylim(0, 56); ax.axis("off")
