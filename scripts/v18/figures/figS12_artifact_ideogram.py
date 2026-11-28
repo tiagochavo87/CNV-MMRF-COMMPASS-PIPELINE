@@ -66,7 +66,7 @@ hc["sd_frac"]=frac(sd); hc["bl_frac"]=frac(bl)
 hc["bpE_any"]=False
 e=bp[bp.E].idx.unique(); hc.loc[e,"bpE_any"]=True
 hc["flag"]=hc.bpE_any|(hc.sd_frac>=0.5)|(hc.bl_frac>=0.5)
-print("segmentos sinalizados %",round(100*hc.flag.mean(),1))
+print("flagged segments %",round(100*hc.flag.mean(),1))
 hc.to_pickle("hc_flag.pkl"); bp.to_pickle("bp.pkl")
 def n(df,c,band,t): return df[(df.Chromosome==c)&(df.Cytoband==band)&(df.CNV_Type_Ajustado==t)].Participant_ID.nunique()
 keep=hc[~hc.flag]
@@ -78,7 +78,7 @@ hc=pd.read_pickle("hc_flag.pkl"); bp=pd.read_pickle("bp.pkl")
 both=bp[bp.E].groupby("idx").size()
 hc["bpE_both"]=False; hc.loc[both[both==2].index,"bpE_both"]=True
 hc["flag"]=hc.bpE_both|(hc.sd_frac>=0.5)|(hc.bl_frac>=0.5)
-print("seg sinalizados %",round(100*hc.flag.mean(),1), "por regra: bpE_both",round(100*hc.bpE_both.mean(),1),"sd",round(100*(hc.sd_frac>=.5).mean(),1),"bl",round(100*(hc.bl_frac>=.5).mean(),1))
+print("flagged segments %",round(100*hc.flag.mean(),1), "by rule: bpE_both",round(100*hc.bpE_both.mean(),1),"sd",round(100*(hc.sd_frac>=.5).mean(),1),"bl",round(100*(hc.bl_frac>=.5).mean(),1))
 hc.to_pickle("hc_flag2.pkl")
 def n(df,c,band,t): return df[(df.Chromosome==c)&(df.Cytoband==band)&(df.CNV_Type_Ajustado==t)].Participant_ID.nunique()
 keep=hc[~hc.flag]
@@ -93,7 +93,7 @@ x=hc[(hc.Chromosome=="13")&hc.CNV_Type_Ajustado.str.contains("Loss")&(hc.Start<=
 print(x[["Start","End","len","sd_frac","bl_frac","bpE_both"]].describe().T[["min","50%","max"]]); print(x.groupby(["Start","End"]).size().sort_values().tail(5))
 small=hc.CNV_Type_Ajustado.str.startswith("Homo")&(hc.len<10000)
 hc["flag"]=(hc.sd_frac>=0.5)|(hc.bl_frac>=0.5)|small|(hc.bpE_both&(hc.len<1_000_000))
-print("seg sinalizados %",round(100*hc.flag.mean(),1))
+print("flagged segments %",round(100*hc.flag.mean(),1))
 hc.to_pickle("hc_final.pkl")
 keep=hc[~hc.flag]
 def n(df,c,band,t): return df[(df.Chromosome==c)&(df.Cytoband==band)&(df.CNV_Type_Ajustado==t)].Participant_ID.nunique()
