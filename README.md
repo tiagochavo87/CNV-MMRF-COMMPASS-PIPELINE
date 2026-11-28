@@ -2,7 +2,18 @@
 
 Reproducible pipeline for the processing and downstream analysis of somatic copy-number segments from the
 **MMRF CoMMpass** cohort (NCI Genomic Data Commons), supporting the manuscript
-*"Somatic Breakpoint Burden Complements ISS Staging in Multiple Myeloma: Insights from the MMRF CoMMpass Cohort"*.
+*"Multi-resolution analysis of tumor copy-number segments in 908 multiple myeloma patients separates prognostic
+alterations from recurrent artifacts"* (submitted to BMC Bioinformatics).
+
+> **Current analysis: one sample per patient (release 18.0.0).** The GDC release has 1,010 segment files from
+> 908 patients; 83 patients have 2–5 files (serial or peripheral-blood samples). The V17 run pooled all files, which
+> inflated breakpoint burden in those patients. All numbers in the manuscript come from the V18 run, in which each
+> patient contributes one file (earliest visit; bone marrow before peripheral blood; ties broken by file name):
+> 908 patients, 598,693 high-confidence segments, 907 patients in the survival analyses (MMRF_1994 has a negative
+> follow-up time) and 879 with a valid ISS stage. The scripts for that run are in `scripts/v18/` (see
+> `scripts/v18/README.md`) and its result tables in `manuscript_tables/v18/`. The V17 notebook is unchanged and is
+> run on the selected files through `scripts/v18/pipeline/run_pipeline.py`. Files under `manuscript_tables/v17/`
+> and `scripts/reanalysis/` defaults document the superseded V17 run.
 
 The repository has two layers:
 
@@ -33,7 +44,9 @@ produce it. Small result tables used in the manuscript are versioned in `manuscr
 │   └── figures/
 │       ├── make_manuscript_figures.py       Figures 3–5 and Supplementary Figures S6, S8–S13
 │       └── circos_figure2.R                 Figure 2 (circos)
-├── manuscript_tables/                       small TSV outputs cited in the manuscript
+├── scripts/v18/                             one-sample-per-patient run, V20 figures, Tables S9/S11, Fig S12
+├── data/                                    selection of one file per patient (908)
+├── manuscript_tables/{v18,v17}/             small TSV outputs (v18 = manuscript numbers)
 ├── docs/                                    notebook map, pipeline overview, reanalysis notes, manuscript map
 ├── requirements.txt
 ├── CHANGELOG.md
@@ -63,7 +76,7 @@ python scripts/figures/make_manuscript_figures.py
 ```
 
 Post-pipeline outputs go to `outputs/post_pipeline/`. The bootstrap blocks used in the manuscript (200 replicates,
-seeds 1–5) are in `manuscript_tables/bootstrap_blocks.jsonl`; copy that file to
+seeds 1–5) are in `manuscript_tables/v18/bootstrap_blocks.jsonl` (V17: `manuscript_tables/v17/`); copy that file to
 `outputs/post_pipeline/bootstrap_cindex/` and run with `AGG=1` to reproduce the published numbers exactly.
 
 The complementary scripts expect their input files in the same folder as the script: copy them into the notebook
@@ -80,8 +93,10 @@ earlier sections (metric-level Cox, recurrent-segment Cox) did include sex. Deta
 
 ## Data
 
-Open-access copy-number segment files (`*_wgs_gdc_realn.cr.igv.reheader.seg.txt`, 1,010 files, 995 patients) and
-clinical tables from the GDC `MMRF-COMMPASS` project. Some CoMMpass resources are controlled-access depending on
+Open-access copy-number segment files (`*_wgs_gdc_realn.cr.igv.reheader.seg.txt`, 1,010 files from 908 patients
+with linked clinical data) and clinical tables from the GDC `MMRF-COMMPASS` project. The file chosen for each patient
+is listed in `data/selection_one_sample_per_patient_908.tsv` (GDC file name, file UUID, participant, aliquot, visit,
+tissue). Some CoMMpass resources are controlled-access depending on
 source and release; ensure your use complies with the terms of the data provider. Raw and processed data are not
 redistributed here.
 
