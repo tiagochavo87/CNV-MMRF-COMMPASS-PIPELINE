@@ -1,10 +1,11 @@
 """Follow-up, events per variable, Schoenfeld tests for the 13q14 and CDKN2C models, and restricted mean survival
-time (RMST) at 5 years.
+time (RMST) up to 4 years.
 
 Manuscript item: Supplementary Table S9 (A and B); median follow-up quoted in the Results.
 Inputs:  model_data_907.tsv (from tableS9_ph_diagnostics.py); V18 01_entrada/combined_cnvs_filtrado_somatica_uma_amostra.txt;
          tsgrun_v18_907/ab1_perda_alelica_per_patient.tsv (tumor suppressor gene run, strict allelic loss per patient)
-Outputs: ph_tests2.tsv (manuscript_tables/v18/tableS9_ph_tests2.tsv) and model_data_907b.tsv (used by
+Outputs: ph_tests2.tsv (manuscript_tables/v18/tableS9_ph_tests2.tsv), rmst.tsv (manuscript_tables/v18/tableS9B_rmst.tsv)
+         and model_data_907b.tsv (used by
          tableS9_firth.R and figures/fig3_fig4_km_forest.py; not distributed), in the working directory
 Usage:   python tableS9_ph_rmst.py
 """
@@ -37,11 +38,16 @@ for name,cols in models.items():
   for v in cols: out.append((name,len(x),int(x.event.sum()),round(x.event.sum()/len(cols),1),v,round(m.hazard_ratios_[v],2),round(m.summary.loc[v,'p'],4),round(float(r[v]),3)))
 o=pd.DataFrame(out,columns=['model','n','ev','EPV','var','HR','p','p_PH']);pd.set_option('display.width',200);print(o.to_string(index=False))
 o.to_csv("ph_tests2.tsv",sep="\t",index=False)
-# RMST at 5 years
-print("\nRMST at 5 years (years lived within 5 years)")
-for v in ['hrd','gain1q','bp_high','del13q14','CDKN2C_bi']:
-  a=[];
-  for g in [1,0]:
-    x=d[d[v]==g]; f=KaplanMeierFitter().fit(x.t,x.event); a.append(rmst(f,t=5))
-  print(v,"with",round(a[0],2),"without",round(a[1],2),"diff",round(a[0]-a[1],2))
+# RMST up to 4 years (Supplementary Table S9B; the manuscript uses 4 years because 57 patients remain at risk
+# at 4 years and 3 at 5 years). The 5-year values are printed for reference only.
+rows_rmst=[]
+for tau in (4,5):
+  print(f"\nRMST up to {tau} years (years lived within {tau} years)")
+  for v in ['hrd','gain1q','bp_high','del13q14','CDKN2C_bi']:
+    a=[];
+    for g in [1,0]:
+      x=d[d[v]==g]; f=KaplanMeierFitter().fit(x.t,x.event); a.append(rmst(f,t=tau))
+    print(v,"with",round(a[0],2),"without",round(a[1],2),"diff",round(a[0]-a[1],2))
+    rows_rmst.append(dict(horizon_years=tau,variable=v,RMST_present=round(a[0],2),RMST_absent=round(a[1],2),difference=round(a[0]-a[1],2)))
+pd.DataFrame(rows_rmst).to_csv("rmst.tsv",sep="\t",index=False)
 d.to_csv("model_data_907b.tsv",sep="\t",index=False)

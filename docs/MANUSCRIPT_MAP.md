@@ -32,7 +32,7 @@ All items use the V18 run (one sample per patient; N = 908, 907 in survival anal
 | S6 | BP_total after artifact filters | `v18/reanalysis/artifact_sensitivity.py` → `bp_total_artifact_filters.tsv` |
 | S7 | Nested Cox models vs ISS | `v18/reanalysis/sex_adjusted_models.py` → `cox_all_models_with_sex.tsv` |
 | S8 | C-index (optimism-corrected) and LRTs | `v18/reanalysis/bootstrap_cindex_optimism.py` → `cindex_optimism.tsv`, `bootstrap_blocks.jsonl`; `sex_adjusted_models.py` → `lrt_iss_models.tsv` |
-| S9 | Proportional hazards, RMST, Firth | `v18/tables/tableS9_ph_diagnostics.py`, `tableS9_ph_rmst.py`, `tableS9_firth.R` → `tableS9_ph_tests*.tsv` |
+| S9 | Proportional hazards, RMST, Firth | `v18/tables/tableS9_ph_diagnostics.py`, `tableS9_ph_rmst.py`, `tableS9_firth.R` → `tableS9_ph_tests*.tsv`, `tableS9B_rmst.tsv` (RMST up to 4 years) |
 | S10 | Tumor suppressor genes and survival | TSG-SUPPLEMENTARY-CODE, run on 907 patients |
 | S11 | Eight genes (BRCA1, BRCA2, ATM, PALB2, TP53, CDKN2A, KDM1A, DIS3) | `v18/tables/tableS11_eight_genes.py` → `tableS11_eight_genes.tsv` (not yet in the Supplementary Material V27) |
 
